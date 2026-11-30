@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-test.beforeEach(async ({page}) => { await page.goto('/'); await page.evaluate(()=>localStorage.clear()); await page.reload(); });
+test.beforeEach(async ({page}) => { await page.goto('./'); await page.evaluate(()=>localStorage.clear()); await page.reload(); });
 test('dashboard renders all seven sections and zero-record state', async ({page}) => {
   for (const name of ['Dashboard','Caller Context','Source Comparison','Retrieval Checklist','Call Handling','JU Master Write-back','Backup']) await expect(page.getByRole('button',{name,exact:true})).toBeVisible();
   await expect(page.getByText('0 callers · 0 comparisons · 0 call notes')).toBeVisible();
